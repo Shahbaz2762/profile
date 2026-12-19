@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Shahbaz | IT Teacher</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .note-content { white-space: pre-wrap; }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+  <!-- ================= NAVBAR (Transparent) ================= -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="#home" class="flex items-center gap-2 font-bold text-xl">
+          <span class="bg-cyan-500 text-slate-950 rounded-lg px-2 py-1">IT</span>
+          <span class="hidden sm:inline">Muhammad Shahbaz</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+          <a href="#about" class="hover:text-cyan-400 transition">About</a>
+          <a href="#notes" class="hover:text-cyan-400 transition">Notes</a>
+          <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+
+          <button class="student-report-trigger bg-cyan-500 text-slate-950 px-3 py-1.5 rounded-lg font-semibold hover:bg-cyan-400 transition">
+            Student Report
+          </button>
+
+          <button class="admin-trigger text-slate-300 hover:text-cyan-400 transition" title="Admin">
+            ⚙️
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden text-2xl" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-slate-950/95 border-t border-slate-800 px-4 py-4 space-y-3">
+      <a href="#home" class="block py-1">Home</a>
+      <a href="#about" class="block py-1">About</a>
+      <a href="#notes" class="block py-1">Notes</a>
+      <a href="#contact" class="block py-1">Contact</a>
+
+      <button class="student-report-trigger w-full bg-cyan-500 text-slate-950 px-4 py-2 rounded-lg font-semibold">
+        Student Report
+      </button>
+
+      <button class="admin-trigger w-full border border-slate-700 px-4 py-2 rounded-lg">
+        Admin Panel
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-24 grid md:grid-cols-2 gap-10 items-center">
+
+      <div>
+        <p class="text-cyan-400 font-semibold tracking-wide uppercase text-sm">
+          IT Teacher & Web Developer
+        </p>
+
+        <h1 class="text-4xl sm:text-6xl font-bold mt-3 leading-tight">
+          Assalam o Alaikum,<br>
+          Main <span class="text-cyan-400">Muhammad Shahbaz</span>
+        </h1>
+
+        <p class="mt-5 text-slate-300 text-lg">
+          Main aik IT teacher hoon aur bachoun ko programming, web development aur computer science parhata hoon. Meri teaching practical aur project-based hai.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#about" class="bg-cyan-500 text-slate-950 px-6 py-3 rounded-xl font-semibold hover:bg-cyan-400 transition">
+            Mere Bare Mein
+          </a>
+          <a href="#notes" class="border border-slate-700 px-6 py-3 rounded-xl font-semibold hover:border-cyan-400 transition">
+            Notes Dekhein
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="relative">
+          <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-4 border-cyan-500/50 shadow-2xl shadow-cyan-500/20 bg-slate-800">
+            <img id="profilePhoto" src="" alt="Profile Photo" class="w-full h-full object-cover hidden">
+            <div id="profilePlaceholder" class="w-full h-full flex items-center justify-center text-5xl font-bold text-cyan-400">
+              MS
+            </div>
+          </div>
+
+          <span class="absolute bottom-4 right-4 bg-emerald-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full">
+            Available for Students
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="py-20 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center">Mere Bare Mein</h2>
+
+      <div id="aboutContent" class="mt-10 max-w-3xl mx-auto text-slate-300 leading-relaxed text-lg whitespace-pre-line">
+Assalam o Alaikum! Main Muhammad Shahbaz hoon, aik IT teacher aur web developer. Main pichle 8 saal se computer science, programming aur web development parha raha hoon. Meri teaching style practical hai: bachoun ko sirf theory nahi, balki real projects banake sikhata hoon. Main HTML, CSS, JavaScript, Python aur databases parhta hoon. Meri goal hai ke bachay technology ko samjhein aur apne creative ideas ko real websites/apps mein badal sakein.
+
+Aap is website par mere notes, study material aur contact form dekh sakte hain. Kisi bhi sawal ke liye WhatsApp par rabta karein.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOTES ================= -->
+  <section id="notes" class="py-20 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">Bachoun Ke Notes</h2>
+          <p class="text-slate-400 mt-2">Class-wise notes aur study material.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <select id="classFilter" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <option value="">All Classes</option>
+          </select>
+
+          <button id="refreshNotesBtn" class="border border-slate-700 px-3 py-2 rounded-lg text-sm hover:border-cyan-400">
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <div id="notesContainer" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+
+      <p id="notesEmpty" class="text-slate-500 mt-6 hidden">
+        Abhi koi note upload nahi hua.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="py-20 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <h2 class="text-3xl sm:text-4xl font-bold text-center">Contact Karen</h2>
+      <p class="text-slate-400 text-center mt-2">Sawal ya mashwara? Message bhejein.</p>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-10">
+
+        <div class="space-y-4">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+            <p class="text-sm text-slate-400">WhatsApp</p>
+            <a href="https://wa.me/923176092143" target="_blank"
+               class="text-xl font-semibold text-emerald-400 hover:underline">
+              0317 6092143
+            </a>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+            <p class="text-sm text-slate-400">Email</p>
+            <a href="mailto:muhammadshahbaz2762@gmail.com"
+               class="text-xl font-semibold text-cyan-400 hover:underline">
+              muhammadshahbaz2762@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <form id="contactForm" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
+
+          <input type="text" name="name" required placeholder="Aapka naam"
+                 class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400">
+
+          <input type="email" name="email" required placeholder="Aapka email"
+                 class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400">
+
+          <textarea name="message" rows="4" required placeholder="Apna message likhein"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400"></textarea>
+
+          <button type="submit"
+                  class="w-full bg-cyan-500 text-slate-950 font-bold py-3 rounded-lg hover:bg-cyan-400 transition">
+            Message Bhejein
+          </button>
+
+          <p id="contactStatus" class="text-sm"></p>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
+    © <span id="year"></span> Muhammad Shahbaz. All rights reserved.
+  </footer>
+
+  <!-- ================= WHATSAPP FLOATING BUTTON ================= -->
+  <a href="https://wa.me/923176092143?text=Assalam%20o%20Alaikum%2C%20mujhe%20aap%20se%20rabta%20karna%20hai."
+     target="_blank"
+     class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-slate-950 w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/30 transition"
+     aria-label="WhatsApp">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="w-8 h-8">
+      <path d="M16.04 2.67c-7.36 0-13.33 5.97-13.33 13.33 0 2.35.62 4.64 1.79 6.65L2.67 29.33l6.86-1.8a13.28 13.28 0 0 0 6.51 1.7h.01c7.36 0 13.33-5.97 13.33-13.33S23.4 2.67 16.04 2.67zm0 24.42h-.01a11.03 11.03 0 0 1-5.62-1.54l-.4-.24-4.07 1.07 1.09-3.97-.26-.41a11.02 11.02 0 0 1-1.69-5.87c0-6.09 4.95-11.04 11.04-11.04 2.95 0 5.72 1.15 7.8 3.23a10.97 10.97 0 0 1 3.23 7.81c0 6.09-4.95 11.04-11.04 11.04zm6.05-8.27c-.33-.17-1.96-.97-2.26-1.08-.3-.11-.52-.17-.74.17-.22.33-.85 1.08-1.04 1.3-.19.22-.38.25-.71.08-.33-.17-1.4-.52-2.66-1.65-.98-.88-1.65-1.96-1.84-2.29-.19-.33-.02-.51.15-.68.15-.15.33-.38.5-.57.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56-.19-.01-.41-.01-.63-.01-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.73s1.18 3.17 1.34 3.39c.17.22 2.32 3.54 5.62 4.97.79.34 1.4.54 1.88.69.79.25 1.51.21 2.08.13.63-.09 1.96-.8 2.24-1.58.28-.77.28-1.44.19-1.58-.08-.14-.3-.22-.63-.39z"/>
+    </svg>
+
+  </a>
+
+  <!-- ================= STUDENT REPORT MODAL ================= -->
+  <div id="studentModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative">
+
+      <button id="closeStudentModal" class="absolute top-3 right-4 text-slate-400 hover:text-white text-2xl">
+        &times;
+      </button>
+
+      <h3 class="text-2xl font-bold">Student Report</h3>
+      <p class="text-slate-400 text-sm mt-1">
+        Apna naam, class aur phone number likhein. Aap ki report teacher ke WhatsApp par jayegi.
+      </p>
+
+      <form id="studentForm" class="mt-5 space-y-3">
+
+        <input type="text" name="studentName" required placeholder="Student ka naam"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400">
+
+        <input type="text" name="studentClass" required placeholder="Class (e.g. 8th)"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400">
+
+        <input type="tel" name="studentPhone" required placeholder="Phone number (e.g. 03001234567)"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400">
+
+        <button type="submit"
+                class="w-full bg-emerald-500 text-slate-950 font-bold py-3 rounded-lg hover:bg-emerald-400 transition">
+          Report Bhejein
+        </button>
+
+        <p id="studentStatus" class="text-sm"></p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN MODAL ================= -->
+  <div id="adminModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 relative max-h-[90vh] overflow-y-auto">
+
+      <button id="closeAdminModal" class="absolute top-3 right-4 text-slate-400 hover:text-white text-2xl">
+        &times;
+      </button>
+
+      <h3 class="text-2xl font-bold">Admin Panel</h3>
+      <p class="text-slate-400 text-sm">Sirf teacher ke liye.</p>
+
+      <div class="mt-5 space-y-6">
+
+        <!-- Profile Photo -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+          <h4 class="font-semibold">Profile Photo Upload</h4>
+
+          <input type="file" id="profileFileInput" accept="image/*" class="mt-3 text-sm">
+
+          <div class="mt-3 flex items-center gap-4">
+            <img id="profilePreview" class="w-20 h-20 rounded-full object-cover bg-slate-800 hidden" alt="Preview">
+
+            <button id="saveProfileBtn"
+                    class="bg-cyan-500 text-slate-950 px-4 py-2 rounded-lg font-semibold hover:bg-cyan-400">
+              Save Photo
+            </button>
+          </div>
+
+          <p id="profileStatus" class="text-sm mt-2"></p>
+        </div>
+
+        <!-- About -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+          <h4 class="font-semibold">About / Bio Update</h4>
+
+          <textarea id="aboutInput" rows="4"
+                    class="w-full mt-3 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm"></textarea>
+
+          <button id="saveAboutBtn"
+                  class="mt-2 bg-cyan-500 text-slate-950 px-4 py-2 rounded-lg font-semibold hover:bg-cyan-400">
+            Save About
+          </button>
+
+          <p id="aboutStatus" class="text-sm mt-2"></p>
+        </div>
+
+        <!-- Add Note -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+          <h4 class="font-semibold">Note Upload Karein</h4>
+
+          <input type="text" id="noteTitle" placeholder="Note ka title"
+                 class="w-full mt-3 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+
+          <input type="text" id="noteClass" placeholder="Class (e.g. 8th)"
+                 class="w-full mt-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+
+          <textarea id="noteContent" rows="4" placeholder="Note ka content"
+                    class="w-full mt-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm"></textarea>
+
+          <button id="saveNoteBtn"
+                  class="mt-2 bg-cyan-500 text-slate-950 px-4 py-2 rounded-lg font-semibold hover:bg-cyan-400">
+            Note Save Karein
+          </button>
+
+          <p id="noteStatus" class="text-sm mt-2"></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // ========== Supabase Connection ==========
+    const SUPABASE_URL = 'https://kmodlsnudygkqoieqtwx.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KnxU90CKMVVRbPgwDV8xWQ_Mga3V2ky';
+
+    const { createClient } = window.supabase;
+    const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const TABLE = 'record';
+    const VIEW = 'public_content';
+
+    // WhatsApp number: 0317... ko international format mein
+    const WHATSAPP_NUMBER = '923176092143';
+
+    // Admin password - isko change kar lein
+    const ADMIN_PASSWORD = 'admin123';
+
+    let allNotes = [];
+    let currentAbout = '';
+
+    // ========== Helpers ==========
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function (m) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m];
+      });
+    }
+
+    async function insertRecord(payload) {
+      const { error } = await sb.from(TABLE).insert({
+        record: JSON.stringify(payload)
+      });
+      if (error) throw error;
+    }
+
+    async function fetchPublicContent() {
+      const { data, error } = await sb.from(VIEW).select('record');
+      if (error) throw error;
+
+      return (data || [])
+        .map(row => {
+          try { return JSON.parse(row.record); }
+          catch { return null; }
+        })
+        .filter(Boolean);
+    }
+
+    // ========== Navbar scroll effect ==========
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.remove('bg-transparent');
+        navbar.classList.add('bg-slate-950/90', 'backdrop-blur', 'border-b', 'border-slate-800');
+      } else {
+        navbar.classList.remove('bg-slate-950/90', 'backdrop-blur', 'border-b', 'border-slate-800');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // ========== Load Profile & About ==========
+    async function loadProfileAndAbout() {
+      try {
+        const items = await fetchPublicContent();
+
+        const profiles = items
+          .filter(i => i.type === 'profile')
+          .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+
+        const abouts = items
+          .filter(i => i.type === 'about')
+          .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+
+        if (profiles.length && profiles[0].photo) {
+          const photoEl = document.getElementById('profilePhoto');
+          photoEl.src = profiles[0].photo;
+          photoEl.classList.remove('hidden');
+          document.getElementById('profilePlaceholder').classList.add('hidden');
+        }
+
+        if (abouts.length && abouts[0].content) {
+          currentAbout = abouts[0].content;
+          document.getElementById('aboutContent').textContent = currentAbout;
+        }
+
+      } catch (err) {
+        console.error('Profile/About load error:', err);
+      }
+    }
+
+    // ========== Notes ==========
+    async function loadNotes() {
+      const container = document.getElementById('notesContainer');
+      const empty = document.getElementById('notesEmpty');
+
+      container.innerHTML = '<p class="text-slate-400 col-span-full">Notes load ho rahe hain...</p>';
+      empty.classList.add('hidden');
+
+      try {
+        const items = await fetchPublicContent();
+
+        allNotes = items
+          .filter(i => i.type === 'note')
+          .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+        const classFilter = document.getElementById('classFilter');
+        const selected = classFilter.value;
+
+        const classes = [...new Set(allNotes.map(n => n.class).filter(Boolean))].sort();
+
+        classFilter.innerHTML = '<option value="">All Classes</option>' +
+          classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+        if (classes.includes(selected)) classFilter.value = selected;
+
+        renderNotes();
+
+      } catch (err) {
+        console.error('Notes load error:', err);
+        container.innerHTML = '<p class="text-red-400 col-span-full">Notes load nahi ho sake. Supabase setup check karein.</p>';
+      }
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('notesContainer');
+      const empty = document.getElementById('notesEmpty');
+      const filter = document.getElementById('classFilter').value;
+
+      const notes = filter
+        ? allNotes.filter(n => n.class === filter)
+        : allNotes;
+
+      if (!notes.length) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      container.innerHTML = notes.map(note => `
+        <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-cyan-500/40 transition">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-bold text-lg leading-snug">${escapeHtml(note.title)}</h3>
+            <span class="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-1 rounded-full shrink-0">
+              Class ${escapeHtml(note.class || 'All')}
+            </span>
+          </div>
+
+          <p class="text-slate-300 mt-3 whitespace-pre-wrap text-sm leading-relaxed">${escapeHtml(note.content)}</p>
+
+          <p class="text-xs text-slate-500 mt-4">
+            ${note.date ? new Date(note.date).toLocaleDateString() : ''}
+          </p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('classFilter').addEventListener('change', renderNotes);
+    document.getElementById('refreshNotesBtn').addEventListener('click', loadNotes);
+
+    // ========== Student Report Modal ==========
+    const studentModal = document.getElementById('studentModal');
+    const studentForm = document.getElementById('studentForm');
+    const studentStatus = document.getElementById('studentStatus');
+
+    function openStudentModal() {
+      studentModal.classList.remove('hidden');
+      studentModal.classList.add('flex');
+    }
+
+    function closeStudentModal() {
+      studentModal.classList.add('hidden');
+      studentModal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.student-report-trigger').forEach(btn => {
+      btn.addEventListener('click', openStudentModal);
+    });
+
+    document.getElementById('closeStudentModal').addEventListener('click', closeStudentModal);
+
+    studentModal.addEventListener('click', (e) => {
+      if (e.target === studentModal) closeStudentModal();
+    });
+
+    studentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = studentForm.studentName.value.trim();
+      const cls = studentForm.studentClass.value.trim();
+      const phone = studentForm.studentPhone.value.trim();
+
+      if (!name || !cls || !phone) return;
+
+      studentStatus.textContent = 'Report save ho rahi hai...';
+
+      // Pehle WhatsApp tab khol lein taake popup block na ho
+      let waWindow = window.open('about:blank', '_blank');
+
+      try {
+        await insertRecord({
+          type: 'student',
+          name,
+          class: cls,
+          phone,
+          date: new Date().toISOString()
+        });
+
+        const message =
+          `Student Report\n` +
+          `Name: ${name}\n` +
+          `Class: ${cls}\n` +
+          `Phone: ${phone}\n` +
+          `Date: ${new Date().toLocaleString()}`;
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        if (waWindow) {
+          waWindow.location.href = waUrl;
+          studentStatus.textContent = 'Report save ho gayi. WhatsApp par bhej di gayi.';
+        } else {
+          studentStatus.innerHTML =
+            `Report save ho gayi. WhatsApp par bhejne ke liye ` +
+            `<a href="${waUrl}" target="_blank" class="text-emerald-400 underline">yahan click karein</a>.`;
+        }
+
+        sessionStorage.setItem('studentReported', 'true');
+
+        setTimeout(() => {
+          closeStudentModal();
+          studentForm.reset();
+          studentStatus.textContent = '';
+        }, 2500);
+
+      } catch (err) {
+        if (waWindow) waWindow.close();
+        console.error(err);
+        studentStatus.textContent = 'Report save nahi ho saki. Dobara koshish karein.';
+      }
+    });
+
+    // Pehli dafa website khulne par student report modal
+    window.addEventListener('load', () => {
+      if (!sessionStorage.getItem('studentReported')) {
+        setTimeout(openStudentModal, 1200);
+      }
+    });
+
+    // ========== Contact Form ==========
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+      const message = contactForm.message.value.trim();
+
+      if (!name || !email || !message) return;
+
+      contactStatus.textContent = 'Message bheja ja raha hai...';
+
+      try {
+        // 1) FormSubmit AJAX se email
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('message', message);
+        formData.append('_subject', 'Website Contact Form - Muhammad Shahbaz');
+        formData.append('_template', 'table');
+        formData.append('_captcha', 'false');
+
+        const res = await fetch('https://formsubmit.co/ajax/muhammadshahbaz2762@gmail.com', {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (!res.ok) throw new Error('FormSubmit request failed');
+
+        // 2) Supabase mein bhi save
+        await insertRecord({
+          type: 'contact',
+          name,
+          email,
+          message,
+          date: new Date().toISOString()
+        });
+
+        contactStatus.textContent = 'Message bhej diya gaya. Shukriya!';
+        contactForm.reset();
+
+      } catch (err) {
+        console.error(err);
+        contactStatus.textContent = 'Message bhejne mein masla hua. WhatsApp par rabta karein.';
+      }
+    });
+
+    // ========== Admin Panel ==========
+    const adminModal = document.getElementById('adminModal');
+    const profileFileInput = document.getElementById('profileFileInput');
+    const profilePreview = document.getElementById('profilePreview');
+    const aboutInput = document.getElementById('aboutInput');
+
+    function openAdminModal() {
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      aboutInput.value = currentAbout;
+    }
+
+    function closeAdminModal() {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.admin-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pass = prompt('Admin password likhein:');
+
+        if (pass === ADMIN_PASSWORD) {
+          openAdminModal();
+        } else if (pass !== null) {
+          alert('Galat password!');
+        }
+      });
+    });
+
+    document.getElementById('closeAdminModal').addEventListener('click', closeAdminModal);
+
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) closeAdminModal();
+    });
+
+    // Photo resize
+    function resizeImage(file, maxSize = 400) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+          const img = new Image();
+
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let { width, height } = img;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height = Math.round(height * maxSize / width);
+                width = maxSize;
+              }
+            } else {
+              if (height > maxSize) {
+                width = Math.round(width * maxSize / height);
+                height = maxSize;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    profileFileInput.addEventListener('change', async () => {
+      const file = profileFileInput.files[0];
+      if (!file) return;
+
+      try {
+        const dataUrl = await resizeImage(file, 400);
+        profilePreview.src = dataUrl;
+        profilePreview.classList.remove('hidden');
+      } catch (err) {
+        alert('Photo read nahi ho saki.');
+      }
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+      const status = document.getElementById('profileStatus');
+
+      if (!profilePreview.src) {
+        status.textContent = 'Pehle photo select karein.';
+        return;
+      }
+
+      status.textContent = 'Photo save ho rahi hai...';
+
+      try {
+        await insertRecord({
+          type: 'profile',
+          photo: profilePreview.src,
+          updatedAt: new Date().toISOString()
+        });
+
+        status.textContent = 'Photo save ho gayi!';
+
+        await loadProfileAndAbout();
+
+        profileFileInput.value = '';
+        profilePreview.classList.add('hidden');
+        profilePreview.src = '';
+
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Photo save nahi ho saki.';
+      }
+    });
+
+    document.getElementById('saveAboutBtn').addEventListener('click', async () => {
+      const status = document.getElementById('aboutStatus');
+      const content = aboutInput.value.trim();
+
+      if (!content) {
+        status.textContent = 'About content likhein.';
+        return;
+      }
+
+      status.textContent = 'About save ho raha hai...';
+
+      try {
+        await insertRecord({
+          type: 'about',
+          content,
+          updatedAt: new Date().toISOString()
+        });
+
+        currentAbout = content;
+        document.getElementById('aboutContent').textContent = content;
+        status.textContent = 'About save ho gaya!';
+
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'About save nahi ho saka.';
+      }
+    });
+
+    document.getElementById('saveNoteBtn').addEventListener('click', async () => {
+      const status = document.getElementById('noteStatus');
+
+      const title = document.getElementById('noteTitle').value.trim();
+      const cls = document.getElementById('noteClass').value.trim();
+      const content = document.getElementById('noteContent').value.trim();
+
+      if (!title || !cls || !content) {
+        status.textContent = 'Title, class aur content teeno likhein.';
+        return;
+      }
+
+      status.textContent = 'Note save ho raha hai...';
+
+      try {
+        await insertRecord({
+          type: 'note',
+          title,
+          class: cls,
+          content,
+          date: new Date().toISOString()
+        });
+
+        status.textContent = 'Note save ho gaya!';
+
+        document.getElementById('noteTitle').value = '';
+        document.getElementById('noteClass').value = '';
+        document.getElementById('noteContent').value = '';
+
+        await loadNotes();
+
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Note save nahi ho saka.';
+      }
+    });
+
+    // ========== Init ==========
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    loadProfileAndAbout();
+    loadNotes();
+  </script>
+
+</body>
+</html>
